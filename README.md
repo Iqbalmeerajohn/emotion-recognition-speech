@@ -1,18 +1,18 @@
 # 🎤 Speech Emotion Recognition
-### Multi-Head Attention + Federated Learning | 92% Accuracy | Top 30 / 350 Projects @ GITAM
+### Multi-Head Attention + Federated Learning | 92% on RAVDESS (self-reported) | Top 30 / 350 Projects @ GITAM
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat&logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.13+-FF6F00?style=flat&logo=tensorflow&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?style=flat&logo=fastapi&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.66-FF4B4B?style=flat&logo=streamlit&logoColor=white)
-![Accuracy](https://img.shields.io/badge/Accuracy-92%25-brightgreen?style=flat)
+![Accuracy](https://img.shields.io/badge/Accuracy-92%25_self--reported-blue?style=flat)
 ![Dataset](https://img.shields.io/badge/Dataset-RAVDESS-blue?style=flat)
 
 ---
 
 ## 🧠 Overview
 
-A production-ready **Speech Emotion Recognition (SER)** system that classifies human emotions from audio input in real time. Built using deep learning with **Multi-Head Attention mechanisms** and trained using a **Federated Learning** framework to preserve data privacy — a technique increasingly critical in healthcare, mental health, and enterprise AI applications.
+A prototype **Speech Emotion Recognition (SER)** system that classifies human emotions from audio input in real time. Built using deep learning with **Multi-Head Attention mechanisms** and trained using a **Federated Learning** framework to preserve data privacy — a technique increasingly critical in healthcare, mental health, and enterprise AI applications.
 
 This project was **selected among the Top 30 out of approximately 350 projects** at the GITAM University technical poster presentation (2026).
 
@@ -22,12 +22,18 @@ This project was **selected among the Top 30 out of approximately 350 projects**
 
 | Metric | Result |
 |--------|--------|
-| **Accuracy** | 92% on RAVDESS dataset |
+| **Accuracy** | 92% on RAVDESS, self-reported (see note) |
 | **Recognition** | Top 30 / ~350 projects @ GITAM Tech Poster 2026 |
 | **Dataset** | RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song) |
 | **Emotions Classified** | 8 classes (Neutral, Calm, Happy, Sad, Angry, Fearful, Disgust, Surprised) |
 | **Architecture** | Multi-Head Attention + Deep Neural Network |
 | **Privacy Approach** | Federated Learning for distributed, privacy-preserving training |
+
+---
+
+> **Note on the accuracy figure:** the training and evaluation code is not in this repository,
+> so the 92% cannot be reproduced from here. RAVDESS is acted studio speech; expect lower
+> accuracy on everyday recordings.
 
 ---
 
@@ -55,7 +61,7 @@ AUDIO INPUT  →  MFCC Extraction (120 features, 94 frames)
 **Model Training Approach:**
 - Audio preprocessed using **librosa** (MFCC extraction: 120 coefficients, 94 time steps)
 - **Federated Learning** simulated across partitioned data clients — model aggregated via FedAvg
-- Final global model (`global_federated_model_grouped.keras`) achieves **92% accuracy** on held-out RAVDESS test set
+- Final global model (`global_federated_model_grouped.keras`) scored **92%** on a held-out RAVDESS test set in my own evaluation
 
 ---
 
