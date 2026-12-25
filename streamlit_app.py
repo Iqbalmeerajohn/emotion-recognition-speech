@@ -36,7 +36,11 @@ if uploaded_file is not None:
         st.write("Confidence:", round(result["confidence"], 4))
         st.bar_chart(result["all_probabilities"])
     else:
-        st.error("Prediction failed.")
+        st.error(
+            response.json()["detail"]
+            if response.status_code == 400
+            else "Prediction failed."
+        )
 
     os.remove(temp_path)
 
@@ -69,6 +73,10 @@ if st.button("Start Recording"):
         st.write("Confidence:", round(result["confidence"], 4))
         st.bar_chart(result["all_probabilities"])
     else:
-        st.error("Prediction failed.")
+        st.error(
+            response.json()["detail"]
+            if response.status_code == 400
+            else "Prediction failed."
+        )
 
     os.remove(temp_file)
