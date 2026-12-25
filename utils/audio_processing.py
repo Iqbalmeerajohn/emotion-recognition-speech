@@ -9,9 +9,19 @@ SAMPLE_RATE = 22050
 N_MFCC = 120
 MAX_LEN = 94
 
+# Quieter than this is silence. The model would still name an emotion for it.
+SILENCE = 0.001
+
+
+class SilentAudioError(ValueError):
+    """The recording holds no sound."""
+
+
 def extract_mfcc(file_path):
     # Load audio
     audio, sr = librosa.load(file_path, sr=SAMPLE_RATE)
+    if np.max(np.abs(audio), initial=0) < SILENCE:
+        raise SilentAudioError
 
     # Extract MFCC
     mfcc = librosa.feature.mfcc(

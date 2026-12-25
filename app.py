@@ -1,13 +1,10 @@
 # app.py
 
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, File, HTTPException, UploadFile
 import tensorflow as tf
 import numpy as np
-import os
-import shutil
-import tempfile
 
-from utils.audio_processing import extract_mfcc
+from utils.audio_processing import SilentAudioError, extract_mfcc
 from utils.emotion_labels import EMOTION_MAP
 
 app = FastAPI(title="Speech Emotion Detection API")
@@ -22,29 +19,21 @@ def home():
 
 @app.post("/predict")
 async def predict_emotion(file: UploadFile = File(...)):
-    # A name of our own: the client's file name could point outside this folder,
-    # and two uploads with the same name would overwrite each other.
-    with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as buffer:
-        shutil.copyfileobj(file.file, buffer)
-        temp_file = buffer.name
-
     try:
-        # Preprocess
-        mfcc = extract_mfcc(temp_file)
+        mfcc = extract_mfcc(file.file)
+    except SilentAudioError:
+        raise HTTPException(400, "The recording is silent. Please try again.")
+    except Exception:
+        raise HTTPException(400, "This file could not be read as audio.")
 
-        # Predict
-        predictions = model.predict(mfcc)[0]
-        emotion_index = int(np.argmax(predictions))
-        emotion = EMOTION_MAP[emotion_index]
+    predictions = model.predict(mfcc)[0]
+    emotion_index = int(np.argmax(predictions))
 
-        return {
-            "predicted_emotion": emotion,
-            "confidence": float(predictions[emotion_index]),
-            "all_probabilities": {
-                EMOTION_MAP[i]: float(predictions[i])
-                for i in range(len(predictions))
-            }
+    return {
+        "predicted_emotion": EMOTION_MAP[emotion_index],
+        "confidence": float(predictions[emotion_index]),
+        "all_probabilities": {
+            EMOTION_MAP[i]: float(predictions[i])
+            for i in range(len(predictions))
         }
-
-    finally:
-        os.remove(temp_file)
+    }
