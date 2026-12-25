@@ -1,10 +1,10 @@
 # 🎤 Speech Emotion Recognition
 ### Multi-Head Attention + Federated Learning | 92% Accuracy | Top 30 / 350 Projects @ GITAM
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat&logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.13+-FF6F00?style=flat&logo=tensorflow&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.110-009688?style=flat&logo=fastapi&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.33-FF4B4B?style=flat&logo=streamlit&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?style=flat&logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.66-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![Accuracy](https://img.shields.io/badge/Accuracy-92%25-brightgreen?style=flat)
 ![Dataset](https://img.shields.io/badge/Dataset-RAVDESS-blue?style=flat)
 
@@ -79,7 +79,7 @@ emotion-recognition-speech/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Python 3.10+
+- Python 3.11+
 - `pip` or `conda`
 - Trained model file: `model/global_federated_model_grouped.keras`
 
@@ -162,7 +162,7 @@ Sample response:
 | **Backend API** | FastAPI + Uvicorn |
 | **Frontend UI** | Streamlit |
 | **Dataset** | RAVDESS |
-| **Language** | Python 3.10+ |
+| **Language** | Python 3.11+ |
 
 ---
 

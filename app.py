@@ -3,8 +3,9 @@
 from fastapi import FastAPI, UploadFile, File
 import tensorflow as tf
 import numpy as np
-import shutil
 import os
+import shutil
+import tempfile
 
 from utils.audio_processing import extract_mfcc
 from utils.emotion_labels import EMOTION_MAP
@@ -21,11 +22,11 @@ def home():
 
 @app.post("/predict")
 async def predict_emotion(file: UploadFile = File(...)):
-    temp_file = f"temp_{file.filename}"
-
-    # Save uploaded file temporarily
-    with open(temp_file, "wb") as buffer:
+    # A name of our own: the client's file name could point outside this folder,
+    # and two uploads with the same name would overwrite each other.
+    with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as buffer:
         shutil.copyfileobj(file.file, buffer)
+        temp_file = buffer.name
 
     try:
         # Preprocess
